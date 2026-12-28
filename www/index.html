@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="دِنتاكروس - لعبة كلمات متقاطعة شبابية لطلاب طب الأسنان تضم 100 مستوى متدرج في 10 تخصصات مع شروحات علمية." />
+  <title>دِنتاكروس | DentaCross</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== HOME / MAP VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="الرئيسية والمستويات">
+      <header class="home-header">
+        <div class="brand-row">
+          <div class="brand">
+            <img src="./icons/icon.svg" alt="DentaCross" class="brand-logo" />
+            <div>
+              <h1 class="brand-title">دِنتاكروس <span class="brand-en">DentaCross</span></h1>
+              <p class="brand-sub">100 مستوى لطلاب طب الأسنان 🦷</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="btn-install-top" class="icon-pill install-pill hidden" title="تثبيت كتطبيق أندرويد">
+              <span>📲</span><span>تثبيت</span>
+            </button>
+            <button id="btn-theme-home" class="icon-btn" aria-label="تبديل المظهر" title="تبديل المظهر">🌙</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="rank-wrap">
+              <span id="rank-icon" class="rank-emoji">🎓</span>
+              <div>
+                <div id="rank-title" class="rank-title">طالب سنة أولى</div>
+                <div class="xp-text"><span id="stat-xp">0</span> XP</div>
+              </div>
+            </div>
+            <div class="hero-streak" title="سلسلة الإنجاز">
+              <span>🔥</span>
+              <span id="stat-streak">0</span>
+            </div>
+          </div>
+          <div class="xp-bar-track">
+            <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="hero-stats-row">
+            <div class="mini-stat">
+              <span class="mini-val" id="stat-completed">0/100</span>
+              <span class="mini-lbl">المستويات</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-val" id="stat-stars">0/300</span>
+              <span class="mini-lbl">النجوم ⭐</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-val" id="stat-hints">10</span>
+              <span class="mini-lbl">تلميحات 💡</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-val" id="stat-words">0</span>
+              <span class="mini-lbl">مصطلحات 📚</span>
+            </div>
+          </div>
+          <button id="btn-continue" class="cta-btn">
+            <span id="cta-text">ابدأ المستوى 1</span>
+            <span class="cta-arrow">←</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="section-head">
+          <h2>خريطة العوالم (10 تخصصات)</h2>
+          <span class="badge-pill" id="preview-badge" hidden>وضع الاستعراض مفتوح</span>
+        </div>
+
+        <!-- World Cards -->
+        <div id="worlds-grid" class="worlds-grid"></div>
+
+        <!-- Active World Levels Drawer / Panel -->
+        <div id="world-levels-panel" class="world-levels-panel hidden">
+          <div class="panel-head">
+            <button id="btn-back-worlds" class="back-chip">→ كل العوالم</button>
+            <div id="selected-world-title" class="panel-title"></div>
+          </div>
+          <div id="levels-grid" class="levels-grid"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== VOCABULARY VIEW ==================== -->
+    <section id="view-vocab" class="view" aria-label="دفتر مصطلحاتي">
+      <header class="sub-header">
+        <h2>📚 دفتر مصطلحاتي</h2>
+        <span class="badge-pill" id="vocab-count-badge">0 مصطلح</span>
+      </header>
+      <div class="vocab-controls">
+        <input id="vocab-search" type="search" class="search-input" placeholder="ابحث بالعربية أو الإنجليزية..." />
+        <div id="vocab-filters" class="filter-chips"></div>
+      </div>
+      <main id="vocab-list" class="vocab-list"></main>
+    </section>
+
+    <!-- ==================== STATS / BADGES VIEW ==================== -->
+    <section id="view-stats" class="view" aria-label="إنجازاتي">
+      <header class="sub-header">
+        <h2>🏆 إنجازاتي</h2>
+        <span class="badge-pill" id="stats-rank-badge">المستوى 1</span>
+      </header>
+      <main class="stats-main">
+        <div class="card">
+          <h3 class="card-title">تقدمك في التخصصات العشرة</h3>
+          <div id="world-progress-bars" class="progress-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">الأوسمة والشارات الشبابية</h3>
+          <div id="badges-grid" class="badges-grid"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== SETTINGS VIEW ==================== -->
+    <section id="view-settings" class="view" aria-label="الإعدادات">
+      <header class="sub-header">
+        <h2>⚙️ الإعدادات</h2>
+      </header>
+      <main class="settings-main">
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">المظهر الداكن (Dark Neon)</div>
+              <div class="setting-desc">مريح للعين أثناء المذاكرة الليلية</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-dark" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">المؤثرات الصوتية</div>
+              <div class="setting-desc">أصوات تفاعلية عند الكتابة والحل الصحيح</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-sound" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">الاهتزاز اللمسي (أندرويد)</div>
+              <div class="setting-desc">رد فعل خفيف عند اللمس وإتمام الكلمات</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-haptic" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">التحقق التلقائي</div>
+              <div class="setting-desc">فحص الكلمة فور اكتمال حروفها</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-autocheck" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">لوحة المفاتيح اللمسية عند لمس المربعات</div>
+              <div class="setting-desc">تظهر تلقائياً عند الكتابة وتختفي عند الضغط خارج الشبكة</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-kb" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">وضع الاستعراض (فتح كل الـ 100 مستوى)</div>
+              <div class="setting-desc">للتجربة أو القفز لأي تخصص فوراً</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-unlock-all" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card install-card">
+          <h3 class="card-title">📲 تثبيت التطبيق على هاتف أندرويد</h3>
+          <p class="install-desc">تعمل اللعبة كتطبيق أندرويد مستقل بملء الشاشة و<strong>بدون إنترنت</strong>. اضغط أدناه أو اختر من قائمة Chrome (<code>⋮</code>) ثم <strong>تثبيت التطبيق</strong>.</p>
+          <button id="btn-install-settings" class="cta-btn small-cta">تثبيت دِنتاكروس على الجهاز</button>
+        </div>
+
+        <div class="card danger-card">
+          <h3 class="card-title">إعادة ضبط التقدم</h3>
+          <p class="install-desc">سيتم مسح جميع النجوم والمستويات المحفوظة والبدء من المستوى 1.</p>
+          <button id="btn-reset" class="danger-btn">مسح البيانات والبدء من جديد</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== GAME BOARD VIEW ==================== -->
+    <section id="view-game" class="view game-view" aria-label="ساحة اللعب">
+      <header class="game-top">
+        <button id="btn-exit-game" class="icon-btn" aria-label="العودة للخريطة">→</button>
+        <div class="game-title-wrap">
+          <div class="game-level-line">
+            <span id="game-world-icon">🦷</span>
+            <span id="game-level-num">مستوى 1</span>
+            <span id="game-boss-tag" class="boss-tag hidden">BOSS</span>
+          </div>
+          <div id="game-level-title" class="game-level-sub">تشريح الأسنان</div>
+        </div>
+        <div class="game-pills">
+          <div class="stat-chip" id="game-timer">00:00</div>
+          <button class="stat-chip hint-chip" id="btn-hint-counter" title="كشف حرف">
+            <span>💡</span><span id="game-hints">10</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Clue Strip -->
+      <div class="clue-strip" id="clue-strip">
+        <button id="btn-prev-clue" class="clue-nav-btn" aria-label="الكلمة السابقة">▶</button>
+        <div class="clue-content" id="clue-content">
+          <div class="clue-meta">
+            <span id="active-clue-dir" class="dir-tag">أفقي</span>
+            <span id="active-clue-num" class="clue-num-tag">#1</span>
+            <span id="active-clue-len" class="len-tag">6 أحرف</span>
+          </div>
+          <div id="active-clue-text" class="active-clue-text">اضغط على أي مربع للبدء</div>
+        </div>
+        <button id="btn-next-clue" class="clue-nav-btn" aria-label="الكلمة التالية">◀</button>
+      </div>
+
+      <!-- Crossword Board -->
+      <div class="board-stage" id="board-stage">
+        <div id="crossword-grid" class="crossword-grid" dir="ltr" role="grid" aria-label="شبكة الكلمات المتقاطعة"></div>
+      </div>
+
+      <!-- Word Progress & Tools Bar -->
+      <div class="game-tools">
+        <button id="tool-hint-letter" class="tool-btn" title="كشف الحرف المحدد">
+          <span>💡</span><span>حرف</span>
+        </button>
+        <button id="tool-hint-word" class="tool-btn" title="كشف الكلمة كاملة">
+          <span>✨</span><span>كلمة</span>
+        </button>
+        <button id="tool-check" class="tool-btn" title="فحص الحل">
+          <span>✅</span><span>فحص</span>
+        </button>
+        <button id="tool-clues" class="tool-btn primary-tool" title="قائمة جميع الأسئلة">
+          <span>📋</span><span>الأسئلة</span>
+        </button>
+        <button id="tool-flip" class="tool-btn" title="تغيير الاتجاه أفقي/عمودي">
+          <span>⇄</span><span>اتجاه</span>
+        </button>
+        <button id="tool-clear" class="tool-btn" title="مسح الكلمة المحددة">
+          <span>🧹</span><span>مسح</span>
+        </button>
+      </div>
+
+      <!-- Built-in Android Touch QWERTY Keyboard -->
+      <div id="touch-keyboard" class="touch-keyboard" dir="ltr" aria-label="لوحة مفاتيح إنجليزية"></div>
+    </section>
+
+    <!-- ==================== BOTTOM NAV BAR ==================== -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-btn active" data-view="home">
+        <span class="nav-ico">🗺️</span><span>الخريطة</span>
+      </button>
+      <button class="nav-btn" data-view="vocab">
+        <span class="nav-ico">📚</span><span>مصطلحاتي</span>
+      </button>
+      <button class="nav-btn" data-view="stats">
+        <span class="nav-ico">🏆</span><span>إنجازاتي</span>
+      </button>
+      <button class="nav-btn" data-view="settings">
+        <span class="nav-ico">⚙️</span><span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== SCIENTIFIC EXPLANATION TOAST ==================== -->
+  <div id="sci-toast" class="sci-toast hidden" role="status" aria-live="polite">
+    <div class="sci-toast-head">
+      <span class="sci-badge">معلومة علمية ✨</span>
+      <span id="sci-toast-en" class="sci-en" dir="ltr">ENAMEL</span>
+    </div>
+    <div id="sci-toast-ar" class="sci-ar">المينا</div>
+    <p id="sci-toast-exp" class="sci-exp"></p>
+  </div>
+
+  <!-- ==================== ALL CLUES BOTTOM SHEET ==================== -->
+  <div id="clues-sheet" class="modal-overlay hidden">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>📋 أسئلة المستوى (<span id="sheet-solved-count">0/0</span>)</h3>
+        <button id="btn-close-clues" class="icon-btn">✕</button>
+      </div>
+      <div class="sheet-tabs">
+        <button class="sheet-tab active" data-tab="A">أفقي (Across)</button>
+        <button class="sheet-tab" data-tab="D">عمودي (Down)</button>
+      </div>
+      <div id="sheet-clues-list" class="sheet-clues-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL COMPLETE MODAL ==================== -->
+  <div id="win-modal" class="modal-overlay hidden">
+    <div class="win-card">
+      <div class="win-trophy">🎉</div>
+      <h2 id="win-heading" class="win-title">أبدعت يا دكتور!</h2>
+      <p id="win-subtitle" class="win-sub">أتممت المستوى 1 بنجاح</p>
+
+      <div id="win-stars" class="win-stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+
+      <div class="win-metrics">
+        <div class="metric-box">
+          <div id="win-time" class="metric-val">00:45</div>
+          <div class="metric-lbl">الوقت</div>
+        </div>
+        <div class="metric-box">
+          <div id="win-xp" class="metric-val">+120</div>
+          <div class="metric-lbl">XP</div>
+        </div>
+        <div class="metric-box">
+          <div id="win-bonus" class="metric-val">+2 💡</div>
+          <div class="metric-lbl">مكافأة</div>
+        </div>
+      </div>
+
+      <div class="win-glossary-wrap">
+        <h4>📖 ملخص مصطلحات هذا المستوى</h4>
+        <div id="win-glossary" class="win-glossary"></div>
+      </div>
+
+      <div class="win-actions">
+        <button id="btn-win-next" class="cta-btn">المستوى التالي 🚀</button>
+        <button id="btn-win-map" class="ghost-btn">العودة للخريطة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERAL TOAST ==================== -->
+  <div id="app-toast" class="app-toast hidden"></div>
+
+  <!-- Data & Scripts -->
+  <script src="./data/levels.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/app.js?v=4"></script>
+</body>
+</html>

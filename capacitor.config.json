@@ -1,0 +1,12 @@
+{
+  "appId": "com.dentacross.app",
+  "appName": "دِنتاكروس",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#7c3aed"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

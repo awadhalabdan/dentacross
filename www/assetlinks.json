@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.netlify.flourishing_bublanina_30e4be.twa",
+    "sha256_cert_fingerprints": [
+      "13:D6:FB:19:31:E8:58:03:3B:E6:CF:C7:80:D4:73:A1:9B:5D:5A:D7:26:ED:7A:11:CB:5C:FC:39:65:9E:15:4A"
+    ]
+  }
+}]
