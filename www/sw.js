@@ -1,12 +1,14 @@
-const CACHE_NAME = "dentacross-v1.0.3";
+const CACHE_NAME = "dentacross-v2.0.0";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
+  "./styles.css?v=20",
   "./manifest.json",
-  "./js/sound.js",
-  "./js/app.js?v=4",
-  "./data/levels.js",
+  "./js/i18n.js?v=20",
+  "./js/diagrams.js?v=20",
+  "./js/sound.js?v=20",
+  "./js/app.js?v=20",
+  "./data/levels.js?v=20",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

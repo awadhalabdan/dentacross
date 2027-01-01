@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="دِنتاكروس - لعبة كلمات متقاطعة شبابية لطلاب طب الأسنان تضم 100 مستوى متدرج في 10 تخصصات مع شروحات علمية." />
+  <meta name="description" content="DentaCross v2.0 - 5 Academic Years, 100 Bilingual Dental Crossword Levels, Visual Diagrams, INBDE/SMLE Exam Mode & Daily Challenge." />
   <title>دِنتاكروس | DentaCross</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -15,28 +15,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <div id="app" class="app-shell">
-    <!-- ==================== HOME / MAP VIEW ==================== -->
-    <section id="view-home" class="view active" aria-label="الرئيسية والمستويات">
+    <!-- ==================== HOME / 5 YEARS VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Home">
       <header class="home-header">
         <div class="brand-row">
           <div class="brand">
             <img src="./icons/icon.svg" alt="DentaCross" class="brand-logo" />
             <div>
-              <h1 class="brand-title">دِنتاكروس <span class="brand-en">DentaCross</span></h1>
-              <p class="brand-sub">100 مستوى لطلاب طب الأسنان 🦷</p>
+              <h1 class="brand-title"><span id="brand-name-txt">دِنتاكروس</span> <span class="brand-en">v2</span></h1>
+              <p class="brand-sub" id="brand-sub-txt">5 مراحل · 100 مستوى · وضع الامتحانات</p>
             </div>
           </div>
           <div class="header-actions">
-            <button id="btn-install-top" class="icon-pill install-pill hidden" title="تثبيت كتطبيق أندرويد">
-              <span>📲</span><span>تثبيت</span>
-            </button>
-            <button id="btn-theme-home" class="icon-btn" aria-label="تبديل المظهر" title="تبديل المظهر">🌙</button>
+            <button id="btn-lang-top" class="lang-pill" title="Switch Language">EN</button>
+            <button id="btn-theme-home" class="icon-btn" aria-label="Theme">🌙</button>
           </div>
         </div>
 
@@ -49,7 +47,7 @@
                 <div class="xp-text"><span id="stat-xp">0</span> XP</div>
               </div>
             </div>
-            <div class="hero-streak" title="سلسلة الإنجاز">
+            <div class="hero-streak">
               <span>🔥</span>
               <span id="stat-streak">0</span>
             </div>
@@ -60,52 +58,125 @@
           <div class="hero-stats-row">
             <div class="mini-stat">
               <span class="mini-val" id="stat-completed">0/100</span>
-              <span class="mini-lbl">المستويات</span>
+              <span class="mini-lbl" id="lbl-stat-levels">المستويات</span>
             </div>
             <div class="mini-stat">
               <span class="mini-val" id="stat-stars">0/300</span>
-              <span class="mini-lbl">النجوم ⭐</span>
+              <span class="mini-lbl" id="lbl-stat-stars">النجوم ⭐</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-val" id="stat-hints">10</span>
-              <span class="mini-lbl">تلميحات 💡</span>
+              <span class="mini-val" id="stat-hints">12</span>
+              <span class="mini-lbl" id="lbl-stat-hints">تلميحات 💡</span>
             </div>
             <div class="mini-stat">
               <span class="mini-val" id="stat-words">0</span>
-              <span class="mini-lbl">مصطلحات 📚</span>
+              <span class="mini-lbl" id="lbl-stat-terms">مصطلحات 📚</span>
             </div>
           </div>
           <button id="btn-continue" class="cta-btn">
-            <span id="cta-text">ابدأ المستوى 1</span>
-            <span class="cta-arrow">←</span>
+            <span id="cta-text">تابع م1 · مستوى 1</span>
+            <span class="cta-arrow" id="cta-arrow">←</span>
           </button>
         </div>
+
+        <!-- Daily Challenge Banner -->
+        <button id="btn-daily-card" class="daily-card">
+          <div class="daily-left">
+            <div class="daily-ico">📅</div>
+            <div>
+              <div class="daily-title" id="daily-title-txt">تحدي اليوم السريع</div>
+              <div class="daily-sub" id="daily-sub-txt">لغز يومي متجدد · مكافأة +3 💡</div>
+            </div>
+          </div>
+          <span class="daily-badge" id="daily-badge-txt">ابدأ التحدي</span>
+        </button>
       </header>
 
       <main class="home-main">
         <div class="section-head">
-          <h2>خريطة العوالم (10 تخصصات)</h2>
+          <div>
+            <h2 id="years-heading-txt">المراحل الدراسية الخمسة</h2>
+            <p class="section-sub" id="years-sub-txt">اختر مرحلتك الدراسية بحرية!</p>
+          </div>
           <span class="badge-pill" id="preview-badge" hidden>وضع الاستعراض مفتوح</span>
         </div>
 
-        <!-- World Cards -->
-        <div id="worlds-grid" class="worlds-grid"></div>
+        <!-- 5 Academic Years Cards -->
+        <div id="years-grid" class="years-grid"></div>
 
-        <!-- Active World Levels Drawer / Panel -->
-        <div id="world-levels-panel" class="world-levels-panel hidden">
+        <!-- Selected Year's 20 Levels -->
+        <div id="year-levels-panel" class="world-levels-panel hidden">
           <div class="panel-head">
-            <button id="btn-back-worlds" class="back-chip">→ كل العوالم</button>
-            <div id="selected-world-title" class="panel-title"></div>
+            <button id="btn-back-years" class="back-chip">→ كل المراحل</button>
+            <div id="selected-year-title" class="panel-title"></div>
           </div>
           <div id="levels-grid" class="levels-grid"></div>
         </div>
       </main>
     </section>
 
-    <!-- ==================== VOCABULARY VIEW ==================== -->
-    <section id="view-vocab" class="view" aria-label="دفتر مصطلحاتي">
+    <!-- ==================== EXAM PREP VIEW ==================== -->
+    <section id="view-exam" class="view" aria-label="Exam Prep">
       <header class="sub-header">
-        <h2>📚 دفتر مصطلحاتي</h2>
+        <h2 id="exam-title-txt">🎯 وضع الاختبارات (INBDE / SMLE)</h2>
+      </header>
+      <main class="exam-main">
+        <!-- Setup Screen -->
+        <div id="exam-setup" class="card exam-setup-card">
+          <p class="exam-desc" id="exam-desc-txt">اختبر معلوماتك بأسئلة اختيار من متعدد سريعة مستخرجة من بنك المصطلحات الـ 445.</p>
+          <div class="exam-group">
+            <label class="exam-lbl" id="exam-scope-lbl">اختر المرحلة / النطاق</label>
+            <div id="exam-scope-chips" class="exam-chips"></div>
+          </div>
+          <div class="exam-group">
+            <label class="exam-lbl" id="exam-count-lbl">عدد الأسئلة</label>
+            <div class="exam-chips">
+              <button class="chip-btn active" data-qcnt="10">10</button>
+              <button class="chip-btn" data-qcnt="20">20</button>
+              <button class="chip-btn" data-qcnt="blitz" id="exam-blitz-chip">⚡ وضع السرعة (دقيقتان)</button>
+            </div>
+          </div>
+          <button id="btn-start-exam" class="cta-btn">ابدأ الاختبار 🚀</button>
+        </div>
+
+        <!-- Active Quiz Card -->
+        <div id="exam-runner" class="card exam-runner hidden">
+          <div class="exam-run-top">
+            <span class="badge-pill" id="exam-q-progress">1 / 10</span>
+            <span class="stat-chip" id="exam-timer">00:00</span>
+            <button id="btn-exam-tr" class="mini-tr-btn">ترجمة AR</button>
+          </div>
+          <div class="xp-bar-track dark-track">
+            <div id="exam-prog-fill" class="xp-bar-fill grad-fill" style="width: 10%"></div>
+          </div>
+          <div id="exam-diag-box" class="exam-diag-box hidden"></div>
+          <div id="exam-question-txt" class="exam-question-txt" dir="ltr"></div>
+          <div id="exam-options" class="exam-options" dir="ltr"></div>
+          <div id="exam-feedback" class="exam-feedback hidden"></div>
+          <button id="btn-exam-next" class="cta-btn small-cta hidden">السؤال التالي ←</button>
+        </div>
+
+        <!-- Results Card -->
+        <div id="exam-results" class="card exam-results hidden">
+          <div class="win-trophy">🏅</div>
+          <h3 class="win-title" id="exam-res-title">نتيجة الاختبار</h3>
+          <div class="win-metrics">
+            <div class="metric-box"><div id="exam-res-acc" class="metric-val">0%</div><div class="metric-lbl" id="lbl-exam-acc">الدقة</div></div>
+            <div class="metric-box"><div id="exam-res-ok" class="metric-val">0</div><div class="metric-lbl" id="lbl-exam-ok">صحيحة</div></div>
+            <div class="metric-box"><div id="exam-res-bad" class="metric-val">0</div><div class="metric-lbl" id="lbl-exam-bad">خاطئة</div></div>
+          </div>
+          <div class="win-actions">
+            <button id="btn-exam-retry" class="cta-btn small-cta">اختبار جديد</button>
+            <button id="btn-exam-back" class="ghost-btn">تغيير الإعدادات</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== VOCABULARY VIEW ==================== -->
+    <section id="view-vocab" class="view" aria-label="Vocab">
+      <header class="sub-header">
+        <h2 id="vocab-title-txt">📚 دفتر مصطلحاتي</h2>
         <span class="badge-pill" id="vocab-count-badge">0 مصطلح</span>
       </header>
       <div class="vocab-controls">
@@ -115,185 +186,203 @@
       <main id="vocab-list" class="vocab-list"></main>
     </section>
 
-    <!-- ==================== STATS / BADGES VIEW ==================== -->
-    <section id="view-stats" class="view" aria-label="إنجازاتي">
+    <!-- ==================== SOCIAL / LEADERBOARD / BADGES VIEW ==================== -->
+    <section id="view-social" class="view" aria-label="Leaderboard">
       <header class="sub-header">
-        <h2>🏆 إنجازاتي</h2>
-        <span class="badge-pill" id="stats-rank-badge">المستوى 1</span>
+        <h2 id="social-title-txt">🏆 التحدي والمتصدرون</h2>
+        <span class="badge-pill" id="stats-rank-badge">0/100</span>
       </header>
       <main class="stats-main">
+        <!-- Student Profile + Share Code -->
         <div class="card">
-          <h3 class="card-title">تقدمك في التخصصات العشرة</h3>
-          <div id="world-progress-bars" class="progress-list"></div>
+          <h3 class="card-title" id="profile-title-txt">ملفك الدراسي</h3>
+          <div class="profile-row">
+            <input id="player-name-input" type="text" maxlength="24" class="search-input" placeholder="اسمك (مثال: د. أحمد)" />
+            <button id="btn-save-name" class="mini-save-btn">حفظ</button>
+          </div>
+          <button id="btn-share-score" class="cta-btn small-cta share-cta">مشاركة نتيجتي وتحدي أصدقائي 📲</button>
+          <div class="import-box">
+            <div class="import-lbl" id="import-title-txt">أضف صديقاً بكود التحدي</div>
+            <div class="profile-row">
+              <input id="friend-code-input" type="text" class="search-input" dir="ltr" placeholder="DC2-..." />
+              <button id="btn-import-friend" class="mini-save-btn alt">إضافة</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Class Leaderboard -->
         <div class="card">
-          <h3 class="card-title">الأوسمة والشارات الشبابية</h3>
+          <h3 class="card-title" id="lb-title-txt">ترتيب الدفعة والأصدقاء</h3>
+          <div id="leaderboard-list" class="lb-list"></div>
+          <p class="lb-note" id="lb-note-txt"></p>
+        </div>
+
+        <!-- Year Progress -->
+        <div class="card">
+          <h3 class="card-title" id="world-prog-title-txt">تقدمك في المراحل الخمسة</h3>
+          <div id="year-progress-bars" class="progress-list"></div>
+        </div>
+
+        <!-- Badges -->
+        <div class="card">
+          <h3 class="card-title" id="badges-title-txt">الأوسمة والشارات</h3>
           <div id="badges-grid" class="badges-grid"></div>
         </div>
       </main>
     </section>
 
     <!-- ==================== SETTINGS VIEW ==================== -->
-    <section id="view-settings" class="view" aria-label="الإعدادات">
+    <section id="view-settings" class="view" aria-label="Settings">
       <header class="sub-header">
-        <h2>⚙️ الإعدادات</h2>
+        <h2 id="settings-title-txt">⚙️ الإعدادات</h2>
       </header>
       <main class="settings-main">
         <div class="card settings-card">
           <div class="setting-row">
             <div>
-              <div class="setting-name">المظهر الداكن (Dark Neon)</div>
-              <div class="setting-desc">مريح للعين أثناء المذاكرة الليلية</div>
+              <div class="setting-name" id="lbl-opt-uilang">لغة واجهة التطبيق</div>
+              <div class="setting-desc" id="desc-opt-uilang">التبديل الكامل بين العربية والإنجليزية</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-dark" />
-              <span class="slider"></span>
-            </label>
+            <div class="seg-toggle">
+              <button id="seg-ui-ar" class="seg-btn active">AR</button>
+              <button id="seg-ui-en" class="seg-btn">EN</button>
+            </div>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-name">المؤثرات الصوتية</div>
-              <div class="setting-desc">أصوات تفاعلية عند الكتابة والحل الصحيح</div>
+              <div class="setting-name" id="lbl-opt-cluelang">لغة التلميحات الافتراضية</div>
+              <div class="setting-desc" id="desc-opt-cluelang">الإنجليزية موصى بها مع زر ترجمة فوري</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-sound" checked />
-              <span class="slider"></span>
-            </label>
+            <div class="seg-toggle">
+              <button id="seg-clue-en" class="seg-btn active">EN</button>
+              <button id="seg-clue-ar" class="seg-btn">AR</button>
+            </div>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-name">الاهتزاز اللمسي (أندرويد)</div>
-              <div class="setting-desc">رد فعل خفيف عند اللمس وإتمام الكلمات</div>
+              <div class="setting-name" id="lbl-opt-dark">المظهر الداكن (Dark Neon)</div>
+              <div class="setting-desc" id="desc-opt-dark">مريح للعين أثناء المذاكرة الليلية</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-haptic" checked />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="opt-dark" /><span class="slider"></span></label>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-name">التحقق التلقائي</div>
-              <div class="setting-desc">فحص الكلمة فور اكتمال حروفها</div>
+              <div class="setting-name" id="lbl-opt-sound">المؤثرات الصوتية</div>
+              <div class="setting-desc" id="desc-opt-sound">أصوات تفاعلية عند الكتابة والحل الصحيح</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-autocheck" checked />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="opt-sound" checked /><span class="slider"></span></label>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-name">لوحة المفاتيح اللمسية عند لمس المربعات</div>
-              <div class="setting-desc">تظهر تلقائياً عند الكتابة وتختفي عند الضغط خارج الشبكة</div>
+              <div class="setting-name" id="lbl-opt-haptic">الاهتزاز اللمسي</div>
+              <div class="setting-desc" id="desc-opt-haptic">رد فعل خفيف عند اللمس وإتمام الكلمات</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-kb" checked />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="opt-haptic" checked /><span class="slider"></span></label>
           </div>
           <div class="setting-row">
             <div>
-              <div class="setting-name">وضع الاستعراض (فتح كل الـ 100 مستوى)</div>
-              <div class="setting-desc">للتجربة أو القفز لأي تخصص فوراً</div>
+              <div class="setting-name" id="lbl-opt-autocheck">التحقق التلقائي</div>
+              <div class="setting-desc" id="desc-opt-autocheck">فحص الكلمة فور اكتمال حروفها</div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="opt-unlock-all" />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="opt-autocheck" checked /><span class="slider"></span></label>
           </div>
-        </div>
-
-        <div class="card install-card">
-          <h3 class="card-title">📲 تثبيت التطبيق على هاتف أندرويد</h3>
-          <p class="install-desc">تعمل اللعبة كتطبيق أندرويد مستقل بملء الشاشة و<strong>بدون إنترنت</strong>. اضغط أدناه أو اختر من قائمة Chrome (<code>⋮</code>) ثم <strong>تثبيت التطبيق</strong>.</p>
-          <button id="btn-install-settings" class="cta-btn small-cta">تثبيت دِنتاكروس على الجهاز</button>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" id="lbl-opt-kb">لوحة المفاتيح اللمسية</div>
+              <div class="setting-desc" id="desc-opt-kb">تظهر عند لمس المربعات وتختفي عند لمس مكان فارغ</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="opt-kb" checked /><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" id="lbl-opt-unlock">وضع الاستعراض (فتح كل المستويات)</div>
+              <div class="setting-desc" id="desc-opt-unlock">للتجربة أو القفز لأي مستوى فوراً</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="opt-unlock-all" /><span class="slider"></span></label>
+          </div>
         </div>
 
         <div class="card danger-card">
-          <h3 class="card-title">إعادة ضبط التقدم</h3>
-          <p class="install-desc">سيتم مسح جميع النجوم والمستويات المحفوظة والبدء من المستوى 1.</p>
+          <h3 class="card-title" id="reset-title-txt">إعادة ضبط التقدم</h3>
+          <p class="install-desc" id="reset-desc-txt">سيتم مسح جميع النجوم والمصطلحات المحفوظة والبدء من جديد.</p>
           <button id="btn-reset" class="danger-btn">مسح البيانات والبدء من جديد</button>
         </div>
       </main>
     </section>
 
     <!-- ==================== GAME BOARD VIEW ==================== -->
-    <section id="view-game" class="view game-view" aria-label="ساحة اللعب">
+    <section id="view-game" class="view game-view" aria-label="Game">
       <header class="game-top">
-        <button id="btn-exit-game" class="icon-btn" aria-label="العودة للخريطة">→</button>
+        <button id="btn-exit-game" class="icon-btn" aria-label="Back">→</button>
         <div class="game-title-wrap">
           <div class="game-level-line">
-            <span id="game-world-icon">🦷</span>
-            <span id="game-level-num">مستوى 1</span>
+            <span id="game-year-icon">🦷</span>
+            <span id="game-level-num">Y1 · L1</span>
             <span id="game-boss-tag" class="boss-tag hidden">BOSS</span>
           </div>
-          <div id="game-level-title" class="game-level-sub">تشريح الأسنان</div>
+          <div id="game-level-title" class="game-level-sub"></div>
         </div>
         <div class="game-pills">
           <div class="stat-chip" id="game-timer">00:00</div>
-          <button class="stat-chip hint-chip" id="btn-hint-counter" title="كشف حرف">
-            <span>💡</span><span id="game-hints">10</span>
+          <button class="stat-chip hint-chip" id="btn-hint-counter">
+            <span>💡</span><span id="game-hints">12</span>
           </button>
         </div>
       </header>
 
-      <!-- Active Clue Strip -->
+      <!-- Active Clue Strip (English default + offline AR toggle + Visual Diagram button!) -->
       <div class="clue-strip" id="clue-strip">
-        <button id="btn-prev-clue" class="clue-nav-btn" aria-label="الكلمة السابقة">▶</button>
+        <button id="btn-prev-clue" class="clue-nav-btn" aria-label="Prev">▶</button>
         <div class="clue-content" id="clue-content">
           <div class="clue-meta">
-            <span id="active-clue-dir" class="dir-tag">أفقي</span>
+            <span id="active-clue-dir" class="dir-tag">Across</span>
             <span id="active-clue-num" class="clue-num-tag">#1</span>
-            <span id="active-clue-len" class="len-tag">6 أحرف</span>
+            <span id="active-clue-len" class="len-tag">6 letters</span>
+            <span class="clue-actions-inline">
+              <button id="btn-diag-clue" class="mini-clue-btn diag-btn hidden" type="button">🔍</button>
+              <button id="btn-tr-clue" class="mini-clue-btn" type="button">AR</button>
+            </span>
           </div>
-          <div id="active-clue-text" class="active-clue-text">اضغط على أي مربع للبدء</div>
+          <div id="active-clue-text" class="active-clue-text" dir="ltr">Tap any square to begin</div>
         </div>
-        <button id="btn-next-clue" class="clue-nav-btn" aria-label="الكلمة التالية">◀</button>
+        <button id="btn-next-clue" class="clue-nav-btn" aria-label="Next">◀</button>
       </div>
 
       <!-- Crossword Board -->
       <div class="board-stage" id="board-stage">
-        <div id="crossword-grid" class="crossword-grid" dir="ltr" role="grid" aria-label="شبكة الكلمات المتقاطعة"></div>
+        <div id="crossword-grid" class="crossword-grid" dir="ltr" role="grid"></div>
       </div>
 
-      <!-- Word Progress & Tools Bar -->
+      <!-- Tools Bar -->
       <div class="game-tools">
-        <button id="tool-hint-letter" class="tool-btn" title="كشف الحرف المحدد">
-          <span>💡</span><span>حرف</span>
-        </button>
-        <button id="tool-hint-word" class="tool-btn" title="كشف الكلمة كاملة">
-          <span>✨</span><span>كلمة</span>
-        </button>
-        <button id="tool-check" class="tool-btn" title="فحص الحل">
-          <span>✅</span><span>فحص</span>
-        </button>
-        <button id="tool-clues" class="tool-btn primary-tool" title="قائمة جميع الأسئلة">
-          <span>📋</span><span>الأسئلة</span>
-        </button>
-        <button id="tool-flip" class="tool-btn" title="تغيير الاتجاه أفقي/عمودي">
-          <span>⇄</span><span>اتجاه</span>
-        </button>
-        <button id="tool-clear" class="tool-btn" title="مسح الكلمة المحددة">
-          <span>🧹</span><span>مسح</span>
-        </button>
+        <button id="tool-hint-letter" class="tool-btn"><span>💡</span><span id="lbl-tool-letter">حرف</span></button>
+        <button id="tool-hint-word" class="tool-btn"><span>✨</span><span id="lbl-tool-word">كلمة</span></button>
+        <button id="tool-check" class="tool-btn"><span>✅</span><span id="lbl-tool-check">فحص</span></button>
+        <button id="tool-clues" class="tool-btn primary-tool"><span>📋</span><span id="lbl-tool-clues">الأسئلة</span></button>
+        <button id="tool-flip" class="tool-btn"><span>⇄</span><span id="lbl-tool-flip">اتجاه</span></button>
+        <button id="tool-clear" class="tool-btn"><span>🧹</span><span id="lbl-tool-clear">مسح</span></button>
       </div>
 
-      <!-- Built-in Android Touch QWERTY Keyboard -->
-      <div id="touch-keyboard" class="touch-keyboard" dir="ltr" aria-label="لوحة مفاتيح إنجليزية"></div>
+      <!-- Slide-Up Touch QWERTY Keyboard -->
+      <div id="touch-keyboard" class="touch-keyboard" dir="ltr" aria-label="Keyboard"></div>
     </section>
 
-    <!-- ==================== BOTTOM NAV BAR ==================== -->
-    <nav id="bottom-nav" class="bottom-nav" aria-label="التنقل الرئيسي">
+    <!-- ==================== 5-TAB BOTTOM NAV ==================== -->
+    <nav id="bottom-nav" class="bottom-nav nav-5" aria-label="Navigation">
       <button class="nav-btn active" data-view="home">
-        <span class="nav-ico">🗺️</span><span>الخريطة</span>
+        <span class="nav-ico">🦷</span><span id="nav-lbl-home">المراحل</span>
+      </button>
+      <button class="nav-btn" data-view="exam">
+        <span class="nav-ico">🎯</span><span id="nav-lbl-exam">الاختبارات</span>
       </button>
       <button class="nav-btn" data-view="vocab">
-        <span class="nav-ico">📚</span><span>مصطلحاتي</span>
+        <span class="nav-ico">📚</span><span id="nav-lbl-vocab">مصطلحاتي</span>
       </button>
-      <button class="nav-btn" data-view="stats">
-        <span class="nav-ico">🏆</span><span>إنجازاتي</span>
+      <button class="nav-btn" data-view="social">
+        <span class="nav-ico">🏆</span><span id="nav-lbl-social">التحدي</span>
       </button>
       <button class="nav-btn" data-view="settings">
-        <span class="nav-ico">⚙️</span><span>الإعدادات</span>
+        <span class="nav-ico">⚙️</span><span id="nav-lbl-settings">الإعدادات</span>
       </button>
     </nav>
   </div>
@@ -301,11 +390,25 @@
   <!-- ==================== SCIENTIFIC EXPLANATION TOAST ==================== -->
   <div id="sci-toast" class="sci-toast hidden" role="status" aria-live="polite">
     <div class="sci-toast-head">
-      <span class="sci-badge">معلومة علمية ✨</span>
+      <span class="sci-badge" id="sci-badge-txt">Clinical Pearls ✨</span>
       <span id="sci-toast-en" class="sci-en" dir="ltr">ENAMEL</span>
     </div>
     <div id="sci-toast-ar" class="sci-ar">المينا</div>
-    <p id="sci-toast-exp" class="sci-exp"></p>
+    <p id="sci-toast-exp-en" class="sci-exp" dir="ltr"></p>
+    <p id="sci-toast-exp-ar" class="sci-exp sci-exp-ar" dir="rtl"></p>
+  </div>
+
+  <!-- ==================== VISUAL DIAGRAM HINT MODAL ==================== -->
+  <div id="diagram-modal" class="modal-overlay hidden">
+    <div class="diag-card">
+      <div class="sheet-head">
+        <h3 id="diag-modal-title">🔍 تلميح بصري</h3>
+        <button id="btn-close-diag" class="icon-btn">✕</button>
+      </div>
+      <div id="diag-svg-wrap" class="diag-svg-wrap"></div>
+      <p id="diag-modal-clue" class="diag-modal-clue" dir="ltr"></p>
+      <button id="btn-close-diag-ok" class="ghost-btn">إغلاق</button>
+    </div>
   </div>
 
   <!-- ==================== ALL CLUES BOTTOM SHEET ==================== -->
@@ -313,12 +416,12 @@
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>📋 أسئلة المستوى (<span id="sheet-solved-count">0/0</span>)</h3>
+        <h3 id="sheet-title-txt">📋 أسئلة المستوى (0/0)</h3>
         <button id="btn-close-clues" class="icon-btn">✕</button>
       </div>
       <div class="sheet-tabs">
-        <button class="sheet-tab active" data-tab="A">أفقي (Across)</button>
-        <button class="sheet-tab" data-tab="D">عمودي (Down)</button>
+        <button class="sheet-tab active" data-tab="A" id="tab-across-btn">Across</button>
+        <button class="sheet-tab" data-tab="D" id="tab-down-btn">Down</button>
       </div>
       <div id="sheet-clues-list" class="sheet-clues-list"></div>
     </div>
@@ -329,7 +432,7 @@
     <div class="win-card">
       <div class="win-trophy">🎉</div>
       <h2 id="win-heading" class="win-title">أبدعت يا دكتور!</h2>
-      <p id="win-subtitle" class="win-sub">أتممت المستوى 1 بنجاح</p>
+      <p id="win-subtitle" class="win-sub"></p>
 
       <div id="win-stars" class="win-stars">
         <span class="star">⭐</span>
@@ -338,28 +441,19 @@
       </div>
 
       <div class="win-metrics">
-        <div class="metric-box">
-          <div id="win-time" class="metric-val">00:45</div>
-          <div class="metric-lbl">الوقت</div>
-        </div>
-        <div class="metric-box">
-          <div id="win-xp" class="metric-val">+120</div>
-          <div class="metric-lbl">XP</div>
-        </div>
-        <div class="metric-box">
-          <div id="win-bonus" class="metric-val">+2 💡</div>
-          <div class="metric-lbl">مكافأة</div>
-        </div>
+        <div class="metric-box"><div id="win-time" class="metric-val">00:45</div><div class="metric-lbl" id="lbl-win-time">الوقت</div></div>
+        <div class="metric-box"><div id="win-xp" class="metric-val">+120</div><div class="metric-lbl">XP</div></div>
+        <div class="metric-box"><div id="win-bonus" class="metric-val">+2 💡</div><div class="metric-lbl" id="lbl-win-bonus">مكافأة</div></div>
       </div>
 
       <div class="win-glossary-wrap">
-        <h4>📖 ملخص مصطلحات هذا المستوى</h4>
+        <h4 id="win-gloss-title-txt">📖 ملخص مصطلحات هذا المستوى</h4>
         <div id="win-glossary" class="win-glossary"></div>
       </div>
 
       <div class="win-actions">
-        <button id="btn-win-next" class="cta-btn">المستوى التالي 🚀</button>
-        <button id="btn-win-map" class="ghost-btn">العودة للخريطة</button>
+        <button id="btn-win-next" class="cta-btn"></button>
+        <button id="btn-win-map" class="ghost-btn"></button>
       </div>
     </div>
   </div>
@@ -368,8 +462,10 @@
   <div id="app-toast" class="app-toast hidden"></div>
 
   <!-- Data & Scripts -->
-  <script src="./data/levels.js"></script>
-  <script src="./js/sound.js"></script>
-  <script src="./js/app.js?v=4"></script>
+  <script src="./data/levels.js?v=20"></script>
+  <script src="./js/i18n.js?v=20"></script>
+  <script src="./js/diagrams.js?v=20"></script>
+  <script src="./js/sound.js?v=20"></script>
+  <script src="./js/app.js?v=20"></script>
 </body>
 </html>
